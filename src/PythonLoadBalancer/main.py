@@ -1,4 +1,4 @@
-
+import __init__
 def main():
     print("main")
     return
