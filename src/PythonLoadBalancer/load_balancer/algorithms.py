@@ -1,6 +1,27 @@
 
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from urllib.parse import urlparse, parse_qs
+
+
+import json
 
 def PEB_Round_Robin(server_list: dict):
-    
     return
 
+class PBE_Request_Handler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        params = parse_qs(urlparse(self.path).query)
+
+        server_id = params.get("server_id", [None])[0]
+        result = f"Hello, {server_id}!"
+        response = json.dumps({"result": result}).encode("utf-8")
+        
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(response)))
+        self.end_headers()
+
+        self.wfile.write(response)
+
+server_forever = HTTPServer(("localhost", 8000), PBE_Request_Handler)
+server_forever.serve_forever()
