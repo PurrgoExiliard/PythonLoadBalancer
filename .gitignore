@@ -27,6 +27,9 @@ share/python-wheels/
 MANIFEST
 
 src/PythonLoadBalancer/load_balancer/backend.py
+src/PythonLoadBalancer/load_balancer/proxy.py
+src/PythonLoadBalancer/load_balancer/router.py
+src/PythonLoadBalancer/load_balancer/health_check.py
 
 
 # PyInstaller
