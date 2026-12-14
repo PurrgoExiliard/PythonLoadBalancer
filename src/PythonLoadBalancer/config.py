@@ -1,5 +1,6 @@
 PEB_Servers =  {
     "7503989a-d5ba-4739-a46e-2e0ed3396a84" : {
+        "selected_algo" : "round_robin",
         "name" : "Server 1",
         "last_ip_id" : 0,
         "ips": [
@@ -12,6 +13,7 @@ PEB_Servers =  {
             ],
     },    
     "07acb085-9e2d-4471-a0ab-d23f1305a15e" : {
+        "selected_algo" : "least_connections",
         "name" : "Server 2",
         "last_ip_id" : 0,
         "ips": [
@@ -27,6 +29,8 @@ PEB_Servers =  {
 
 
 
-BALANCER_IP = "127.0.0.1"
+PEB_BALANCER_IP = "127.0.0.1"
+PEB_DEFAULT_SERVER_VARIABLE_NAME = "PEB_FROM_SERVER_UID"
+
 # 7503989a-d5ba-4739-a46e-2e0ed3396a84
 # 07acb085-9e2d-4471-a0ab-d23f1305a15e

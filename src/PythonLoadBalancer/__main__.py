@@ -1,9 +1,9 @@
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pprint import pprint
 from urllib.parse import parse_qs
-import load_balancer.__init__ as init
 import json
 import functools
+import load_balancer.__init__ as peb
 
 def main():
     class PBE_Request_Handler(BaseHTTPRequestHandler):
@@ -20,11 +20,14 @@ def main():
             print("PARAMS:", params)
             print("PARAMS TYPE:", type(params))
 
-            server_id = params.get("server_id", [None])[0]
+            server_id = params.get(peb.PEB_DEFAULT_SERVER_VARIABLE_NAME, [None])
+            server_name = peb.PEB_Servers.get(server_id, {}).get("name", "Unknown Server")
+            print(f"Server Name: {server_name}")
+            print(f"Server ID: {server_id}")
             # server_id = params.get("server_id", [None])
-            result = f"Hello, {server_id}!"
-            response = functools.Placeholder(server_id, self)
-            response = json.dumps({"result": result}).encode("utf-8")
+            result = f"Hello, {server_name}!"
+            response = functools.partial(json.dumps, {"result": result})
+            response = response().encode("utf-8")
             print(f"Request received for server_id: {server_id}, responding with: {result}")
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
