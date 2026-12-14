@@ -1,5 +1,6 @@
-import requests
-
+import requests # pyright: ignore[reportMissingModuleSource]
+# WHY IT HAD WARNING IT IS FUCKING INSTALED!!!
+# REEEEEEEEEEEEEEEEEEEEEEE
 
 connections = {
 "<server_id>" : 
@@ -44,7 +45,7 @@ def PEB_Connect_to_Server(ip: str, port: int = 443, get : str = None) -> str | N
     
     try:
         response = requests.get(url)
-        return response.text
+        return response.text.encode("utf-8")
     except requests.exceptions.RequestException as e:
         print(f"Error connecting to {url}: {e}")
         return None;
