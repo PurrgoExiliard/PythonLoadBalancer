@@ -5,10 +5,10 @@ PEB_Servers =  {
         "last_ip_id" : 0,
         "ips": [
             {
-                "ip": "127.0.0.1",
+                "ip": "127.0.0.3",
                 "ports": [8000, 8001, 8002, 8003],
                 "connection_count": 0,
-                "user_ids": {}
+                "session_ids": {}
             },
             ],
     },    
@@ -21,7 +21,7 @@ PEB_Servers =  {
                 "ip": "127.0.0.2",
                 "ports": [8004, 8005, 8006, 8007],
                 "connection_count": 0,
-                "user_ids": {}
+                "session_ids": {}
             }
         ]
     }       
