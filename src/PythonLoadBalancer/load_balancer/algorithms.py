@@ -5,12 +5,25 @@ from urllib.parse import urlparse, parse_qs
 
 import json
 
+connections = {
+    "<server_id>" : [
+        {
+            "ip" : "<ip_address>",
+            "ports" : ["<port_number>"],
+            "connections" : 0
+            }
+    ]
+}
+
+
 def PEB_Round_Robin(server_list: dict):
     return
 
 class PBE_Request_Handler(BaseHTTPRequestHandler):
-    def do_GET(self):
-        params = parse_qs(urlparse(self.path).query)
+    def do_POST(self):
+        content_length = int(self.headers["Content-Length"])
+        post_data = self.rfile.read(content_length)
+        params = parse_qs(post_data.decode("utf-8"))
 
         server_id = params.get("server_id", [None])[0]
         result = f"Hello, {server_id}!"

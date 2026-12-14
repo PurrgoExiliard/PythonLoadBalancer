@@ -19,6 +19,6 @@ PEB_Servers =  {
     }       
 }
 
-
+BALANCER_IP = "127.0.0.1"
 # 7503989a-d5ba-4739-a46e-2e0ed3396a84
 # 07acb085-9e2d-4471-a0ab-d23f1305a15e
