@@ -15,11 +15,12 @@ class PBE_Request_Handler(BaseHTTPRequestHandler):
         server_id = params.get("server_id", [None])[0]
         result = f"Hello, {server_id}!"
         response = json.dumps({"result": result}).encode("utf-8")
-        
+        print(f"Request received for server_id: {server_id}, responding with: {result}")
         self.send_response(200)
         self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(response)))
         self.end_headers()
+
 
         self.wfile.write(response)
 
